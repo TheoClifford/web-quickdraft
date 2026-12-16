@@ -1,6 +1,9 @@
 # Netrunner Quick Draft — Implementation Specification
 
 > Extracted from the [jinteki.net source code](https://github.com/mtgred/netrunner) (`src/clj/game/core/quick_draft.clj` and `src/cljc/jinteki/chimera.cljc`).
+> Last checked against upstream `master`: 2026-12-16. Upstream also documents the format on its wiki: [Drafting on Jinteki.net ‐ Quick Draft Format](https://github.com/mtgred/netrunner/wiki/Drafting-on-Jinteki.net-%E2%80%90-Quick-Draft-Format) (this spec matches "QuickDraft v2" there).
+>
+> **Changes since the first version of this spec:** *Endurance* added to the runner ban list; 3-point agenda title corrected to *Fujii Asset Retrieval*. Draft structure, copy counts, starters, identity lists and win thresholds are unchanged.
 
 ---
 
@@ -158,7 +161,7 @@ Bellona
 City Works Project
 Degree Mill
 Elective Upgrade
-Fuji Asset Retrieval
+Fujii Asset Retrieval
 Global Food Initiative
 Ikawah Project
 Obokata Protocol
@@ -254,7 +257,7 @@ These runner cards are excluded from the draft pool entirely:
 Blackmail, Calling in Favors, Charm Offensive, Data Breach, Diana's Hunt, Direct Access, Employee Strike, Exploratory Romp, Feint, Government Investigations, Immolation Script, Itinerant Protesters, Leverage, Mass Install, Networking, Office Supplies, Paper Tripping, Populist Rally, Power Nap, Rebirth, Reboot, Spree, Surge, Traffic Jam, Uninstall
 
 **Hardware:**
-Acacia, Archives Interface, BMI Buffer, Bookmark, Capstone, Capybara, Deep Red, Ekomind, Forger, LLDS Processor, MemStrips, Monolith, Mu Safecracker, Muresh Bodysuit, Plascrete Carapace, Public Terminal, Qianju PT, Rabbit Hole, Ramujan-reliant 550 BMI, Recon Drone, Replicator, Security Chip, Titanium Ribs, Unregistered S&W '35, Window
+Acacia, Archives Interface, BMI Buffer, Bookmark, Capstone, Capybara, Deep Red, Ekomind, Endurance, Forger, LLDS Processor, MemStrips, Monolith, Mu Safecracker, Muresh Bodysuit, Plascrete Carapace, Public Terminal, Qianju PT, Rabbit Hole, Ramujan-reliant 550 BMI, Recon Drone, Replicator, Security Chip, Titanium Ribs, Unregistered S&W '35, Window
 
 **Resources:**
 Activist Support, Adjusted Chronotype, Akshara Sareen, Angel Arena, Assimilator, Bazaar, Bio-Modeled Network, Chrome Parlor, Citadel Sanctuary, Cookbook, Crash Space, Debbie "Downtown" Moreira, District 99, Donut Taganes, Dr. Lovegood, Fester, Bloo Moose, Rezeki, First Responders, Gene Conditioning Shoppe, Globalsec Security Clearance, Investigative Journalism, Investigator Inez Delgado (all versions), Jarogniew Mercs, Keros Mcintyre, Liberated Chela, Motivation, New Angeles City Hall, Off-Campus Apartment, Order of Sol, Paige Piper, Paparazzi, Power Tap, Public Sympathy, Sacrificial Clone, Shadow Team, Starlight Crusade Funding, Synthetic Blood, Tallie Perrault, The Back, Thunder Art Gallery, Underworld Contact, Urban Art Vernissage, Valentina Ferreira Carvalho, Virus Breeding Ground, Wasteland, Whistleblower, Wireless Net Pavilion
@@ -377,6 +380,8 @@ The Runner's stage-one picks 5–7 use a "multi-pick" that mixes breakers of the
 
 ### 8.5 Card Data Source
 The original implementation pulls card data from [NetrunnerDB](https://netrunnerdb.com). Cards with set code `"tdc"` (The Draft Collection — old FFG draft-only cards) are excluded from the pool.
+
+Ban lists are matched on **exact** title. Versioned cards are listed explicitly (e.g. `Investigator Inez Delgado 2`, `Surveillance Network Key 2`). NetrunnerDB titles use typographic punctuation (`Tomorrowʼs Headline`, `Rielle “Kit” Peddler`) where jinteki.net's lists use ASCII quotes, so normalise both before comparing.
 
 ### 8.6 After the Draft
 Once all picks are made, both Corp and Runner decks are shuffled. The `:draft` state is removed and normal Netrunner gameplay begins with the modified win conditions (Corp → 5 pts, Runner → 6 pts).
